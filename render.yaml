@@ -3,6 +3,9 @@ services:
     name: csv-statistics-voila
     runtime: python
     plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
     buildCommand: >-
       python -m pip install --upgrade pip &&
       pip install -r requirements.txt &&
@@ -11,5 +14,9 @@ services:
       voila app.ipynb --no-browser
       --Voila.ip=0.0.0.0
       --port=$PORT
-    healthCheckPath: /
+      --preheat_kernel=True
+      --pool_size=1
+      --MappingKernelManager.cull_interval=30
+      --MappingKernelManager.cull_idle_timeout=120
+    healthCheckPath: /voila/static/voila.js
     autoDeploy: true
